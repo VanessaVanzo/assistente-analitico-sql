@@ -6,7 +6,8 @@ import { executarSQL } from './executarSQL.js';
 import { planejarPergunta } from './planejarPergunta.js';
 import {
     estadoInicial,
-    atualizarEstadoComPlanejamento
+    atualizarEstadoComPlanejamento,
+    atualizarEstadoComSQL
 } from './estado.js';
 
 export async function responderPergunta(pergunta) {
@@ -35,12 +36,19 @@ export async function responderPergunta(pergunta) {
     // 6. Gera a consulta SQL
     const sql = await gerarSQL(prompt);
 
-    // 7. Executa a consulta
+    // 7. Atualiza o estado com o SQL gerado
+    const estadoComSQL = atualizarEstadoComSQL(
+        estadoAtualizado,
+        sql
+    );
+
+
+    // 8. Executa a consulta
     const resultado = await executarSQL(sql);
 
     return {
         pergunta,
-        planejamento: estadoAtualizado,
+        planejamento: estadoComSQL,
         sql,
         resultado
     };

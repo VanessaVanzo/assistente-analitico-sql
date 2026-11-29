@@ -5,7 +5,10 @@ export const estadoInicial = {
     subquestions: [],
     currentStep: 0,
     query: '',
-    subqueries: []
+    subqueries: [],
+    resultado:  [],
+    resultados: [],
+    resposta: ''
 };
 
 
